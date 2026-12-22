@@ -279,7 +279,7 @@ function apiPublicar(token, mes, emails) {
       if (l.mes !== mes || !alvo[l.email]) return;
       const p = pessoas[l.email]; if (!p) return;
       if (l.status === 'PUBLICADA' && l.dias === l.dias_publicados && (l.atuacao || '') === (l.atuacao_publicada || '')) return;
-      const v = validarEscala_({ mes: mes, dias: l.dias, ant: viz[ant + '|' + l.email] || '', prox: viz[prox + '|' + l.email] || '', afast: afast[l.email] || [], segSex: p.segSex });
+      const v = validarEscala_({ mes: mes, dias: l.dias, ant: viz[ant + '|' + l.email] || '', prox: viz[prox + '|' + l.email] || '', afast: afast[l.email] || [], segSex: p.segSex, gestao: !!(p && p.perfil === 'GESTAO'), feriados: feriadosPub_(mes) }); /* 18/12/2026: mesma regra da tela do Planejamento (gestão em semana com feriado) */
       if (!v.ok) { bloqueados.push({ email: l.email, nome: p.nome, erros: v.erros.map(function (x) { return x.msg; }) }); return; }
       const antes = { dias_publicados: l.dias_publicados, status: l.status };
       const republicacao = String(l.dias_publicados || '').replace(/[^TF]/g, '').length > 7; /* 18/12/2026: só é republicação se o mês já tinha sido publicado de verdade (mais de uma semana definida); quem só tinha os dias da virada do mês recebe "foi publicada" */

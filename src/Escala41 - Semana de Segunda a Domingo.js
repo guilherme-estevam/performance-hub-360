@@ -45,3 +45,12 @@ function nomePublicador_(n) {
   const p = nomeCurto_(n).split(/\s+/).filter(function (x) { return x && !/^(de|da|do|dos|das|e)$/i.test(x); });
   return p.slice(0, 2).join(' ');
 }
+
+/** 18/12/2026: feriados e pontos facultativos usados na publicação, com a mesma fonte do Planejamento (mês + semanas vizinhas). */
+function feriadosPub_(mes) {
+  feriadosPub_.c = feriadosPub_.c || {};
+  if (feriadosPub_.c[mes]) return feriadosPub_.c[mes];
+  const s = semanasDoMes_(+String(mes).slice(0, 4), +String(mes).slice(5, 7)), u = s[s.length - 1];
+  const r = (feriadosEntre_(s[0][0], u[u.length - 1], true) || []).map(function (f) { return f.data; });
+  feriadosPub_.c[mes] = r; return r;
+}

@@ -886,7 +886,7 @@ function apiAderencia(token, ini, fim) {
       const x = atu && atu.d ? atu.d[String(dia)] : null;
       if (!x) { o[d] = { s: 'SEM', p: pr }; return; }
       let bl = []; try { bl = blocosPadrao_(x, atu.m).map(function (b) { return [AREA[b[0]] || b[0], b[1], b[2]]; }); } catch (e) { bl = []; }
-      o[d] = { s: 'T', i: x[0], a: x[1] || '', f: x[2], b: bl, p: pr, pz: (atu.pz && atu.pz[String(dia)]) || [] }; tem = true;
+      o[d] = { s: 'T', i: x[0], a: x[1] || '', f: x[2], b: bl, p: pr, pz: (atu.pz && atu.pz[String(dia)]) || [], tr: (atu.tr && atu.tr[String(dia)]) || [] /* 22/12/2026: janelas de treinamento programado */ }; tem = true;
     });
     if (tem || tw[p.email]) dias[p.email] = o;
   });
