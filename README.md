@@ -50,6 +50,7 @@ Todas as regras são validadas **no servidor**. O navegador usa a mesma lógica 
 | **Prazo da troca** | Pedir e aceitar até 72 h antes do primeiro turno envolvido. |
 | **Prazo da coordenação** | Aprovar até 24 h antes. Depois disso, a troca expira. |
 | **Mesma atuação** | Só trocam entre si agentes com o mesmo horário e a mesma atuação. |
+| **Troca Casada (Solicitações)** | Pedida pela coordenação. As duas pessoas precisam ter a mesma carga horária; quem atua no 0800 só troca com 0800, e chat e assíncrono trocam entre si. |
 | **Trocas concorrentes** | Quando uma troca é aprovada, as outras pendentes que envolvem as mesmas pessoas e dias são canceladas automaticamente. |
 
 ---
