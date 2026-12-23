@@ -5,9 +5,11 @@ Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, 
 ## 23/12/2026
 
 - **Regra (Solicitações):** a Troca Casada passa a exigir a mesma carga horária entre as duas pessoas. Quem atua no 0800 só troca com quem também atua no 0800; Chat e Assíncrono trocam entre si. O bloqueio vale na prévia, na criação e na aprovação do pedido, e a tela explica o motivo.
+- **Correção (Trocas e Solicitações):** a conferência de "mesma semana" passa a seguir a regra central, de segunda a domingo a partir de 04/01/2027, com o calendário e os textos ajustados.
 - **Dados:** ajuste das escalas da gestão de dezembro (a partir de 24/12) e de janeiro. Trocas já existentes no painel foram preservadas e duas semanas fora da regra 5x2 foram gravadas como exceção autorizada. Avisos enviados por e-mail (modelo HTML do painel) e notificação; Histórico sem comentário.
 - **Dados:** segundo ajuste das escalas da gestão em 24/12 e 31/12 (três pessoas), com uma semana gravada como exceção.
 - **Dados:** ajuste do dia na escala de dois agentes após uma troca casada, devolvendo a cada um a carga horária e a atuação de origem, com as pausas programadas recalculadas.
 - **Dados:** versão final da escala da gestão de dezembro (a partir de 24/12) e de janeiro, com 9 pessoas avisadas e três semanas gravadas como exceção. Substitui o segundo ajuste do mesmo dia.
 - **Dados:** ajuste de 24/12 e 31/12 de três pessoas da gestão refeito sobre a versão final.
+- **Dados:** ajuste de 24/12 e 25/12 de uma pessoa da gestão.
 - **Projeto:** o repositório passa a se chamar Performance Hub 360 (antes Painel de Escalas).
