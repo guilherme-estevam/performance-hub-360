@@ -810,7 +810,7 @@ function solForm(w, tipo) {
   var bloco = function (n, tit, sub, inner, id) { return '<section class="sol-bloco" data-bl="' + n + '"' + (id ? ' id="' + id + '"' : '') + '><span class="sx-n">' + n + '</span><h4>' + tit + (sub ? '<small>' + sub + '</small>' : '') + '</h4>' + inner + '</section>'; };
   var pick = function (k, rot) { return '<div class="sol-c"><label>' + rot + '</label><div class="sol-pk" data-pk="' + k + '"></div></div>'; };
   var quem = tipo === 'TROCA_CASADA' ? '<div class="sol-f">' + pick('a', 'Primeira Pessoa') + pick('b', 'Segunda Pessoa') + '</div>' : '<div class="sol-f"><div class="sx-lg">' + pick('a', 'Pessoa') + '</div></div>';
-  var html = bloco(1, tipo === 'TROCA_CASADA' ? 'Quem Vai Trocar' : 'Quem', tipo === 'TROCA_CASADA' ? 'Veja abaixo o horário e a atuação de cada pessoa.' : '', quem + '<div id="solAt"></div>');
+  var html = bloco(1, tipo === 'TROCA_CASADA' ? 'Quem Vai Trocar' : 'Quem', tipo === 'TROCA_CASADA' ? 'As duas pessoas precisam ter a mesma carga horária. Quem atua no 0800 só troca com 0800; Chat e Assíncrono trocam entre si.' : '', quem + '<div id="solAt"></div>');
   html += bloco(2, 'Quando', '', '<div id="solQuando"></div>');
   if (tipo === 'HORARIO') html += bloco(3, 'Nova Entrada', 'A jornada continua a mesma da escala da pessoa: a saída acompanha a nova entrada. O almoço e o 0800 acompanham a entrada, e o WFM pode ajustar na aprovação.', '<div id="solEnt"></div>');
   if (tipo === 'ALMOCO') html += bloco(3, 'Novo Almoço', 'Só aparecem horários dentro do turno da pessoa e fora do 0800. O almoço dura 1 hora.', '<div id="solAlm"></div>');

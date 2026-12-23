@@ -303,7 +303,40 @@ function solCtx_(mes) {
 }
 function solMesDe_(tipo, D) { const d = D.dA || D.dTrab || D.de || ''; return String(d).slice(0, 7); }
 /** Calcula no mês da solicitação e, com "Sem Data Fim", também nos meses seguintes que já têm escala publicada. */
+/* 23/12/2026: Troca Casada só entre pessoas com a mesma carga horária, e quem é do 0800 só troca com quem é do 0800
+   (Chat e Assíncrono trocam entre si). Vale na prévia, na criação e na aprovação; a aba Trocas não usa esta regra. */
+function solRegraPar_(D) {
+  const A = D.a, B = D.b, ISO = /^\d{4}-\d{2}-\d{2}$/;
+  const modo = D.modo || (D.dA && D.dA === D.dB ? 'HORARIO' : 'DIAS'), dA = String(D.dA || ''), dB = modo === 'DIAS' ? String(D.dB || '') : dA;
+  if (!A || !B || A === B || !ISO.test(dA) || !ISO.test(dB)) return [];
+  const ctxs = {}, esc = function (e, iso) { const m = iso.slice(0, 7); return (ctxs[m] = ctxs[m] || solCtx_(m)).esc[e]; };
+  const xa = esc(A, dA), xb = esc(B, dB); if (!xa || !xb) return [];
+  const curto = function (e) { const p = String(solNome_(e)).split(' '); return p[0] + (p.length > 1 ? ' ' + p[p.length - 1] : ''); };
+  const diaT = function (x, d) { return x.dias.charAt(d - 1) === 'T' ? (x.atu.d || {})[d] : null; };
+  const blocos = function (x, o) { return o[3] && o[3].length ? o[3] : (typeof blocosPadrao_ === 'function' ? blocosPadrao_(o, x.atu.m || [0, 0, 0]) || [] : []); };
+  const e0800 = function (x, o) { return blocos(x, o).some(function (b) { return b[0] === '0800'; }); };
+  const carga = function (o) { return solMi_(o[2]) - solMi_(o[0]) - (o[1] ? 60 : 0); };
+  const hm = function (n) { return Math.floor(n / 60) + 'h' + (n % 60 ? ('0' + n % 60).slice(-2) : ''); };
+  const da = +dA.slice(8), db = +dB.slice(8), pares = [];
+  if (!D.semFim || modo === 'DIAS') pares.push([diaT(xa, da), diaT(xb, db)]);
+  else if (modo === 'HORARIO') pares.push([solPadrao_(xa, da), solPadrao_(xb, da)]);
+  else for (let d = da; d <= xa.dias.length; d++) pares.push([diaT(xa, d), diaT(xb, d)]);
+  const erros = [];
+  pares.some(function (p) {
+    const oa = p[0], ob = p[1]; if (!oa || !ob) return false;
+    const a8 = e0800(xa, oa), b8 = e0800(xb, ob), ca = carga(oa), cb = carga(ob);
+    if (a8 !== b8) erros.push('Quem atua no 0800 só pode trocar com quem também atua no 0800: ' + curto(a8 ? A : B) + ' atua no 0800 e ' + curto(a8 ? B : A) + ' não.');
+    if (ca !== cb && modo !== 'ATUACAO') erros.push('A troca precisa ser entre pessoas com a mesma carga horária: ' + curto(A) + ' faz ' + hm(ca) + ' e ' + curto(B) + ' faz ' + hm(cb) + '.');
+    return erros.length > 0;
+  });
+  return erros;
+}
 function solCalcularTudo_(tipo, D, naDecisao) {
+  const par = tipo === 'TROCA_CASADA' && D ? solRegraPar_(D) : [];
+  if (par.length) return { erros: par, porMes: {}, previa: [], resumo: '', mes: String(D.dA || '').slice(0, 7), regraPar: true };
+  return solCalcularBase_(tipo, D, naDecisao);
+}
+function solCalcularBase_(tipo, D, naDecisao) {
   /* 02/12/2026: trocas na mesma semana atravessando o mês (ex.: 30/12 e 02/01) */
   if (D && ((tipo === 'TROCA_FOLGA' && D.dTrab && D.dFolga && String(D.dTrab).slice(0, 7) !== String(D.dFolga).slice(0, 7)) || (tipo === 'TROCA_CASADA' && (D.modo || 'DIAS') === 'DIAS' && D.dA && D.dB && String(D.dA).slice(0, 7) !== String(D.dB).slice(0, 7)))) return solCalcularVirada_(tipo, D, naDecisao);
   const mes = solMesDe_(tipo, D || {}); if (!/^\d{4}-\d{2}$/.test(mes)) return { erros: ['Escolha os dias da solicitação.'], porMes: {}, previa: [], resumo: '' };
@@ -522,6 +555,7 @@ function apiSolicitacaoDecidir(token, id, aprovar, obs, ajustes) {
     if (ajustes && /^(HORARIO|ATUACAO)$/.test(l.tipo)) { ['almocoPH', 'janelaPH'].forEach(function (k) { if (ajustes[k] && /^\d{2}:\d{2}$/.test(ajustes[k])) dados[k] = ajustes[k]; else delete dados[k]; }); atualizarLinha_(t, l, { dados: JSON.stringify(dados) }); }
     /* recalcula sobre a escala de agora: se algo mudou desde o pedido, avisa em vez de gravar errado */
     const r = solCalcularTudo_(l.tipo, dados, true);
+    if (r.regraPar) return { ok: false, erros: r.erros };
     if (r.erros.length) return { ok: false, erros: ['A escala mudou desde o pedido e a solicitação não pode ser aplicada como está:'].concat(r.erros) };
     const te = tabela_('Escalas'), logs = [], op = novoId_('op');
     Object.keys(r.porMes).forEach(function (mes) {
