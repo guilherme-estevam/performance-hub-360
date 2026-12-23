@@ -5,4 +5,5 @@ Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, 
 ## 23/12/2026
 
 - **Dados:** ajuste das escalas da gestão de dezembro (a partir de 24/12) e de janeiro. Trocas já existentes no painel foram preservadas e duas semanas fora da regra 5x2 foram gravadas como exceção autorizada. Avisos enviados por e-mail (modelo HTML do painel) e notificação; Histórico sem comentário.
+- **Dados:** segundo ajuste das escalas da gestão em 24/12 e 31/12 (três pessoas), com uma semana gravada como exceção.
 - **Projeto:** o repositório passa a se chamar Performance Hub 360 (antes Painel de Escalas).
