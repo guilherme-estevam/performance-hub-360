@@ -40,7 +40,7 @@ function apiMinhaJornada(token, mes) {
  * data_colega      = dia em que quem pede passa a TRABALHAR
  * Quem cobre faz o contrário. Status ABERTA = sem colega definido ainda.
  * --------------------------------------------------------------------- */
-function semanaDe_(d) { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() - x.getUTCDay()); return Utilities.formatDate(x, 'UTC', 'yyyy-MM-dd'); }
+function semanaDe_(d) { return inicioSemanaIso_(d); } /* 23/12/2026: segue a regra central (Escala41): domingo a sábado até 03/01/2027, segunda a domingo depois */
 function ctxTrocas_(mes) {
   const pessoas = {}; pessoasEscala_().forEach(function (p) { pessoas[p.email] = p; });
   const pub = {}; tabela_('Escalas').linhas.forEach(function (l) { pub[l.mes + '|' + l.email] = l.dias_publicados; });
@@ -88,7 +88,7 @@ function checarDatas_(dFolga, dTrab, hoje) {
   if (!dFolga || !dTrab) return 'Escolha os dois dias.';
   if (dFolga === dTrab) return 'Escolha dois dias diferentes.';
   /* 02/12/2026: dias de meses diferentes valem se forem da mesma semana (ex.: 30/12 e 02/01) */
-  if (semanaDe_(dFolga) !== semanaDe_(dTrab)) return 'Os dois dias precisam estar na mesma semana (domingo a sábado), para manter 5 dias de trabalho e 2 de folga.';
+  if (semanaDe_(dFolga) !== semanaDe_(dTrab)) return 'Os dois dias precisam estar na mesma semana (' + semanaTxt_(dFolga > dTrab ? dFolga : dTrab) + '), para manter 5 dias de trabalho e 2 de folga.';
   if (dFolga < hoje || dTrab < hoje) return 'Só é possível trocar dias de hoje em diante.';
   return '';
 }

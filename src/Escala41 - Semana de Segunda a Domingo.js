@@ -54,3 +54,6 @@ function feriadosPub_(mes) {
   const r = (feriadosEntre_(s[0][0], u[u.length - 1], true) || []).map(function (f) { return f.data; });
   feriadosPub_.c[mes] = r; return r;
 }
+
+/** 23/12/2026: nome da semana nos avisos, conforme a data (a regra muda em 04/01/2027). */
+function semanaTxt_(iso) { return isoSemana_(iso) >= SEMANA_SEG_DESDE ? 'segunda a domingo' : 'domingo a sábado'; }

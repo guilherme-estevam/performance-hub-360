@@ -435,7 +435,7 @@ function apiHeadcountAplicar(token, csvTexto) {
 function previaTrocaVirada_(emailA, emailB, dA, dB, ignorarTrocaId) {
   const motivos = [], mA = dA.slice(0, 7), mB = dB.slice(0, 7);
   const semana = function (d) { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() - diasDesdeInicioSemana_(x)); return Utilities.formatDate(x, 'UTC', 'yyyy-MM-dd'); };
-  if (semana(dA) !== semana(dB)) return { ok: false, motivos: ['As duas datas precisam ser da mesma semana (domingo a sábado).'] };
+  if (semana(dA) !== semana(dB)) return { ok: false, motivos: ['As duas datas precisam ser da mesma semana (' + semanaTxt_(dA > dB ? dA : dB) + ').'] };
   if (emailA === emailB) return { ok: false, motivos: ['Não é possível trocar consigo mesmo.'] };
   const pessoas = {}; pessoasEscala_().forEach(function (p) { pessoas[p.email] = p; });
   const A = pessoas[emailA], B = pessoas[emailB];

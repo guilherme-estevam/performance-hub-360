@@ -148,7 +148,7 @@ function solCalcular_(tipo, D, ctx) {
           resumo = curto(A) + ' ↔ ' + curto(B) + ' · trocam o horário' + (xa.atu.g !== xb.atu.g ? ' e a atuação' : '') + ' a partir de ' + solDiaBr_(mes, dA) + ', sem data fim';
         }
       } else {
-        if (solSemana_(mes, dA) !== solSemana_(mes, dB)) erros.push('A troca precisa ser dentro da mesma semana (domingo a sábado).');
+        if (solSemana_(mes, dA) !== solSemana_(mes, dB)) erros.push('A troca precisa ser dentro da mesma semana (' + semanaTxt_(D.dA > D.dB ? D.dA : D.dB) + ').');
         if (xa.dias.charAt(dA - 1) !== 'T') erros.push(curto(A) + ' já folga em ' + solDiaBr_(mes, dA) + ': escolha um dia em que ' + curto(A) + ' trabalha.');
         if (xa.dias.charAt(dB - 1) !== 'F') erros.push(curto(A) + ' já trabalha em ' + solDiaBr_(mes, dB) + '.');
         if (xb.dias.charAt(dB - 1) !== 'T') erros.push(curto(B) + ' já folga em ' + solDiaBr_(mes, dB) + ': escolha um dia em que ' + curto(B) + ' trabalha.');
@@ -167,7 +167,7 @@ function solCalcular_(tipo, D, ctx) {
     if (x && dt && df && !erros.length) {
       if (x.dias.charAt(dt - 1) !== 'T') erros.push(curto(P) + ' não trabalha em ' + solDiaBr_(mes, dt) + '.');
       if (x.dias.charAt(df - 1) !== 'F') erros.push(curto(P) + ' já trabalha em ' + solDiaBr_(mes, df) + '.');
-      if (solSemana_(mes, dt) !== solSemana_(mes, df)) erros.push('A troca de folga precisa ser dentro da mesma semana (domingo a sábado).');
+      if (solSemana_(mes, dt) !== solSemana_(mes, df)) erros.push('A troca de folga precisa ser dentro da mesma semana (' + semanaTxt_(D.dTrab > D.dFolga ? D.dTrab : D.dFolga) + ').');
       if (!erros.length) { marca(P, dt, 'F'); marca(P, df, 'T', copia((x.atu.d || {})[dt])); var pzF = (x.atu.pz || {})[String(dt)]; if (pzF && pzF.length) { var sqF = s(P); sqF.pz = sqF.pz || {}; sqF.pz[String(df)] = pzF.slice(); sqF.pz[String(dt)] = []; } /* 02/12/2026: as pausas vão junto com o dia */ resumo = curto(P) + ' · folga em ' + solDiaBr_(mes, dt) + ' e trabalho em ' + solDiaBr_(mes, df); }
     }
   } else if (tipo === 'HORARIO' || tipo === 'ALMOCO' || tipo === 'JANELA_0800' || tipo === 'ATUACAO') {
@@ -708,7 +708,7 @@ function solCalcularVirada_(tipo, D, naDecisao) {
   var A = D.a, B = D.b, dA = String(tipo === 'TROCA_FOLGA' ? D.dTrab : D.dA || ''), dB = String(tipo === 'TROCA_FOLGA' ? D.dFolga : D.dB || '');
   if (!A || (tipo === 'TROCA_CASADA' && !B)) erros.push(tipo === 'TROCA_FOLGA' ? 'Escolha a pessoa.' : 'Escolha as duas pessoas.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dA) || !/^\d{4}-\d{2}-\d{2}$/.test(dB)) erros.push('Escolha os dois dias.');
-  if (!erros.length && semana(dA) !== semana(dB)) erros.push('A troca precisa ser dentro da mesma semana (domingo a sábado).');
+  if (!erros.length && semana(dA) !== semana(dB)) erros.push('A troca precisa ser dentro da mesma semana (' + semanaTxt_(dA > dB ? dA : dB) + ').');
   if (!erros.length && !naDecisao && (dA < hoje || dB < hoje)) erros.push('Os dias da troca precisam ser de hoje em diante.');
   if (!erros.length) {
     var a1 = dia(A, dA), a2 = dia(A, dB);

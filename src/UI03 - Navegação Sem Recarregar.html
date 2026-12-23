@@ -107,7 +107,7 @@ function nomeExib(n){ var p=String(n||'').trim().split(/\s+/); return p.length>1
 (function(){
   var mt=document.querySelector('.topo .marca'); if(mt) mt.innerHTML='<span>Painel\1Escalas\3</span><span class="ph">WFM</span>';
   var ml=document.querySelector('.lado .marca'); if(ml) ml.innerHTML='Painel\1Escalas\3 · Atendimento<br><span class="ph-login">WFM</span>';
-  var leg=document.querySelector('.legenda-lado'); if(leg) leg.textContent='Semana de domingo a sábado: 5 dias de trabalho e 2 de folga · WFM';
+  var leg=document.querySelector('.legenda-lado'); if(leg) leg.textContent='Semana de segunda a domingo: 5 dias de trabalho e 2 de folga · WFM';
   try{ document.title='Escalas · WFM'; }catch(e){}
 })();
 var _montarAppUI2 = montarApp;
