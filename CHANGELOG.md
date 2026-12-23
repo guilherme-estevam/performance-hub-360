@@ -11,5 +11,5 @@ Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, 
 - **Dados:** ajuste do dia na escala de dois agentes após uma troca casada, devolvendo a cada um a carga horária e a atuação de origem, com as pausas programadas recalculadas.
 - **Dados:** versão final da escala da gestão de dezembro (a partir de 24/12) e de janeiro, com 9 pessoas avisadas e três semanas gravadas como exceção. Substitui o segundo ajuste do mesmo dia.
 - **Dados:** ajuste de 24/12 e 31/12 de três pessoas da gestão refeito sobre a versão final.
-- **Dados:** ajuste de 24/12 e 25/12 de uma pessoa da gestão.
+- **Dados:** ajustes de 24/12, 25/12 e 31/12 de uma pessoa da gestão.
 - **Projeto:** o repositório passa a se chamar Performance Hub 360 (antes Painel de Escalas).
