@@ -1,6 +1,8 @@
-# Painel de Escalas — Central de Atendimento
+# Performance Hub 360 — Central de Atendimento
 
-Aplicação web para **planejar, publicar e acompanhar as escalas de trabalho** de uma central de atendimento com equipes de 0800, chat e atendimento assíncrono. Foi construída inteiramente em **Google Apps Script**, usando uma planilha do Google Sheets como banco de dados e o HtmlService como front-end de página única.
+O **Performance Hub 360** é uma aplicação web para **planejar, publicar e acompanhar as escalas de trabalho** de uma central de atendimento com equipes de 0800, chat e atendimento assíncrono. Foi construída inteiramente em **Google Apps Script**, usando uma planilha do Google Sheets como banco de dados e o HtmlService como front-end de página única.
+
+O projeto começou como *Painel de Escalas* e passou a se chamar **Performance Hub 360** quando ganhou novos módulos de acompanhamento da operação, além das escalas.
 
 O painel substituiu um processo manual feito em planilhas e mensagens. Hoje ele concentra o planejamento mensal, as trocas de turno entre agentes com aprovação da coordenação, a visão operacional do dia e o controle de presença.
 
@@ -11,9 +13,9 @@ O painel substituiu um processo manual feito em planilhas e mensagens. Hoje ele 
 ## Funcionalidades
 
 ### Para o agente
-- **Minha escala:** calendário do mês com dias de trabalho, folgas, feriados, férias e licenças, além do cartão do turno do dia (entrada, almoço, saída e frentes de atendimento por horário).
+- **Minha escala:** calendário do mês com dias de trabalho, folgas, feriados, férias e licenças, além do cartão do turno do dia (entrada, almoço, saída e atuações de atendimento por horário).
 - **Trocas de escala:** pedir a troca de um dia com um colega, aceitar, recusar ou cancelar e acompanhar o andamento até a aprovação.
-- **Troca de horário no mesmo dia:** duas pessoas escaladas no mesmo dia trocam horário, almoço e frentes.
+- **Troca de horário no mesmo dia:** duas pessoas escaladas no mesmo dia trocam horário, almoço e atuações.
 - **Notificações:** sino no painel, e-mail e mensagem direta no Slack a cada etapa da troca.
 - **Registro de presença** no próprio dia.
 
@@ -111,7 +113,7 @@ Pré-requisitos: uma conta Google e o [clasp](https://github.com/google/clasp).
 ```bash
 npm install -g @google/clasp
 clasp login
-clasp create --type webapp --title "Painel de Escalas" --rootDir src
+clasp create --type webapp --title "Performance Hub 360" --rootDir src
 clasp push
 ```
 
