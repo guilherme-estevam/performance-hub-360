@@ -2,6 +2,10 @@
 
 Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, cadastros) aparecem aqui sem nomes de pessoas; o código fica em `src/`.
 
+## 24/12/2026
+
+- **Dados:** troca de dias de um agente na virada do ano, com uma semana gravada como exceção.
+
 ## 23/12/2026
 
 - **Regra (Solicitações):** a Troca Casada passa a exigir a mesma carga horária entre as duas pessoas. Quem atua no 0800 só troca com quem também atua no 0800; Chat e Assíncrono trocam entre si. O bloqueio vale na prévia, na criação e na aprovação do pedido, e a tela explica o motivo.
