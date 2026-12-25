@@ -2,6 +2,10 @@
 
 Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, cadastros) aparecem aqui sem nomes de pessoas; o código fica em `src/`.
 
+## 25/12/2026
+
+- **Dados:** correção do horário de almoço de uma pessoa da gestão.
+
 ## 24/12/2026
 
 - **Dados:** troca de dias de um agente na virada do ano, com uma semana gravada como exceção.
