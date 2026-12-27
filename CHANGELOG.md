@@ -2,6 +2,10 @@
 
 Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, cadastros) aparecem aqui sem nomes de pessoas; o código fica em `src/`.
 
+## 27/12/2026
+
+- **Correção (Headcount):** o squad do cadastro interno passa a ser atualizado pela planilha do Headcount, junto com o cargo. Antes ficava parado na carga inicial e aparecia errado no Controle de Logados.
+
 ## 25/12/2026
 
 - **Dados:** correção do horário de almoço de uma pessoa da gestão.
