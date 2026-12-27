@@ -70,15 +70,18 @@ function hcGuardar_(d, hash) {
  * planilha passa para o cargo de quem já está cadastrado (só quem mudou, registrado nos Logs). */
 function hcSincCargos_(d) {
   try {
-    const fn = {}; d.pessoas.forEach(function (p) { if (p.funcao && !fn[p.email]) fn[p.email] = p.funcao; });
+    /* 27/12/2026: leva também o squad (antes só o cargo); '-' na planilha não apaga o que está no cadastro */
+    const fn = {}, sq = {}; d.pessoas.forEach(function (p) { if (p.funcao && !fn[p.email]) fn[p.email] = p.funcao; if (p.squad && p.squad !== '-' && !sq[p.email]) sq[p.email] = p.squad; });
     const tp = tabela_('Pessoas'); let n = 0;
     tp.linhas.forEach(function (l) {
       const e = String(l.email || '').trim().toLowerCase(), novo = fn[e], antes = String(l.cargo_headcount || '').trim();
-      if (!novo || novo === antes) return;
-      atualizarLinha_(tp, l, { cargo_headcount: novo, atualizado_em: agoraIso_() }); n++;
-      log_('sistema', 'HEADCOUNT_CARGO', 'Pessoa', e, e, { cargo: antes }, { cargo: novo });
+      const mud = {}; if (novo && novo !== antes) mud.cargo_headcount = novo;
+      if (sq[e] && sq[e] !== String(l.squad || '').trim()) mud.squad = sq[e];
+      if (!Object.keys(mud).length) return;
+      mud.atualizado_em = agoraIso_(); atualizarLinha_(tp, l, mud); n++;
+      if (mud.cargo_headcount) log_('sistema', 'HEADCOUNT_CARGO', 'Pessoa', e, e, { cargo: antes }, { cargo: novo });
     });
-    PropertiesService.getScriptProperties().setProperty('hc_cargos_v', '1');
+    PropertiesService.getScriptProperties().setProperty('hc_cargos_v', '2');
     return n;
   } catch (e) { return -1; }
 }
@@ -105,7 +108,7 @@ function hcConferir_(forcar) {
     // só mudou o que a planilha recalcula sozinha: renova a cópia sem esperar, no máximo a cada 6 h
     if (hcHash_(d) !== pr.getProperty('hc_hash_full') && agora - Number(pr.getProperty('hc_aplicado_ms') || 0) >= HC_RECALC_MS) { hcGuardar_(d, h); return reg('aplicado'); }
     if (d.empresa && String(d.empresa) !== pr.getProperty('hc_empresa')) pr.setProperty('hc_empresa', String(d.empresa));
-    if (pr.getProperty('hc_cargos_v') !== '1') hcSincCargos_(d); // primeira conferência depois da mudança: acerta os cargos que já estavam defasados
+    if (pr.getProperty('hc_cargos_v') !== '2') hcSincCargos_(d); // primeira conferência depois da mudança: acerta os cargos que já estavam defasados
     return reg('igual');
   }
   // proteção: uma leitura com muito menos gente (aba sendo refeita, filtro, erro) não substitui a base sozinha
