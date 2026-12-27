@@ -4,6 +4,7 @@ Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, 
 
 ## 27/12/2026
 
+- **Visual (Aderência por dia):** a linha da meta passa a usar a mesma escala das barras e não cobre mais os números; o mês inteiro cabe na largura, sem rolagem.
 - **Correção (Headcount):** o squad do cadastro interno passa a ser atualizado pela planilha do Headcount, junto com o cargo. Antes ficava parado na carga inicial e aparecia errado no Controle de Logados.
 
 ## 25/12/2026
