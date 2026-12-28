@@ -164,6 +164,12 @@ function mesBr_(mes) { const n = ['janeiro', 'fevereiro', 'março', 'abril', 'ma
  * API — LEITURA DO MÊS
  * alvo: e-mail (gestão consulta uma pessoa); agentes sempre veem só a própria escala publicada
  * --------------------------------------------------------------------- */
+/* 28/12/2026: horário real dos dias do mês vizinho que aparecem no calendário (últimos 6 do anterior, primeiros 6 do seguinte). Antes, a tela usava o horário do cadastro. */
+function horariosVizinhos_(e, l, anterior, rascunho) {
+  let d = null; try { d = (JSON.parse((rascunho ? l.atuacao || l.atuacao_publicada : l.atuacao_publicada || l.atuacao) || '{}') || {}).d; } catch (x) { } if (!d) return;
+  const n = diasNoMes_(l.mes), i = anterior ? n - 5 : 1, f = anterior ? n : 6; e.hv = e.hv || {};
+  for (let k = i; k <= f; k++) { const h = d[String(k)]; if (h && h[0] && h[2]) e.hv[l.mes + '-' + ('0' + k).slice(-2)] = [h[0], h[2]]; }
+}
 function apiMes(token, mes, alvo) {
   const ctx = sessao_(token);
   if (!alvo && ctx.perfil === 'GESTAO') exigirPlanejamento_(ctx); // a grade inteira é do Planejamento
@@ -184,7 +190,7 @@ function apiMes(token, mes, alvo) {
       e.dias = usar; e.diasPub = l.dias_publicados; e.status = l.status; e.versao = l.versao;
       e.publicadaEm = l.publicada_em; e.publicadaPor = l.publicada_por; e.atualizadoEm = l.atualizado_em; e.atualizadoPor = l.atualizado_por;
       if (!gestao && !l.dias_publicados) { e.status = 'NAO_PUBLICADA'; e.dias = ''; }
-    } else if (l.mes === ant) e.ant = usar; else e.prox = usar;
+    } else { if (l.mes === ant) e.ant = usar; else e.prox = usar; horariosVizinhos_(e, l, l.mes === ant, gestao && alvo !== ctx.email); }
   });
   const fx = faixaMes_(mes);
   const afast = {}; afastamentosEntre_(fx.ini, fx.fim).forEach(function (a) { if (emails[a.email]) (afast[a.email] = afast[a.email] || []).push(a); });
