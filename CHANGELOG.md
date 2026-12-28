@@ -2,6 +2,11 @@
 
 Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, cadastros) aparecem aqui sem nomes de pessoas; o código fica em `src/`.
 
+## 28/12/2026
+
+- **Correção (Minha Escala):** os dias do mês vizinho que aparecem no calendário passam a mostrar o horário real daquele dia. Antes usavam o horário do cadastro, e o mesmo dia podia aparecer diferente conforme o mês filtrado. O prazo de 72 horas da troca segue a mesma regra.
+- **Dados:** horário do cadastro igualado ao mais comum da escala de janeiro para quem estava diferente, vazio ou inválido.
+
 ## 27/12/2026
 
 - **Visual (Aderência por dia):** a linha da meta passa a usar a mesma escala das barras e não cobre mais os números; o mês inteiro cabe na largura, sem rolagem.
