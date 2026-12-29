@@ -2,6 +2,10 @@
 
 Registro das mudanças no Performance Hub 360. Mudanças só de dados (escalas, cadastros) aparecem aqui sem nomes de pessoas; o código fica em `src/`.
 
+## 29/12/2026
+
+- **Calendários:** a semana volta a começar no domingo na Visão Operacional, no Controle de Logados, na Aderência, no mapa de férias e nos seletores de data. A Minha Escala e a escolha de dias nas trocas continuam de segunda a domingo a partir de janeiro de 2027, porque seguem a regra da mesma semana.
+
 ## 28/12/2026
 
 - **Correção (Minha Escala):** os dias do mês vizinho que aparecem no calendário passam a mostrar o horário real daquele dia. Antes usavam o horário do cadastro, e o mesmo dia podia aparecer diferente conforme o mês filtrado. O prazo de 72 horas da troca segue a mesma regra.
